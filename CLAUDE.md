@@ -49,8 +49,10 @@ This is an MCP (Model Context Protocol) server for Tableau that provides AI tool
 
 **Configuration** (`src/config.ts`):
 - Environment-based configuration system
-- Required: `SERVER`, `PAT_NAME`, `PAT_VALUE`, `SITE_NAME`
-- Optional transport, logging, tool filtering, and validation settings
+- Required: `SERVER`, `SITE_NAME`
+- Authentication: Either PAT (`PAT_NAME`, `PAT_VALUE`) or Direct Trust JWT (`CONNECTED_APP_*` variables)
+- Optional transport, logging, tool filtering, resource access controls, and validation settings
+- Fixed datasource support via `FIXED_DATASOURCE_LUID`
 
 ### Tableau SDK Integration
 
@@ -72,14 +74,28 @@ This is an MCP (Model Context Protocol) server for Tableau that provides AI tool
 - Standard structure: input schema, callback function, and metadata
 
 **Available Tools** (`src/tools/toolName.ts`):
+
+*Datasource Tools:*
 - `list-datasources` - List published data sources
-- `list-fields` - Get field metadata for data sources
-- `list-fields-fixed` - Get field metadata for a pre-configured data source (uses FIXED_DATASOURCE_LUID)
+- `get-datasource-metadata` - Retrieve enriched field metadata for a datasource (combines VizQL Data Service + Metadata API)
+- `get-datasource-metadata-fixed` - Get enriched metadata for a pre-configured data source (uses FIXED_DATASOURCE_LUID)
 - `query-datasource` - Execute VizQL queries against data sources
 - `query-datasource-fixed` - Execute VizQL queries against a pre-configured data source (uses FIXED_DATASOURCE_LUID)
-- `read-metadata` - Retrieve data source metadata
-- `read-metadata-fixed` - Retrieve basic metadata for a pre-configured data source (uses FIXED_DATASOURCE_LUID)
-- Pulse API tools for metrics, definitions, and subscriptions
+
+*Workbook Tools:*
+- `list-workbooks` - List published workbooks
+- `get-workbook` - Get workbook details
+
+*View Tools:*
+- `list-views` - List views
+- `get-view-data` - Get data from a view
+- `get-view-image` - Get an image of a view
+
+*Content Tools:*
+- `search-content` - Search across Tableau content
+
+*Pulse API Tools:*
+- Pulse metric definitions, metrics, subscriptions, and insight generation tools
 
 ### Key Implementation Patterns
 
@@ -113,10 +129,14 @@ PAT_VALUE=your-pat-value
 TRANSPORT=stdio|http
 DEFAULT_LOG_LEVEL=debug|info|warn|error
 INCLUDE_TOOLS=tool1,tool2  # Whitelist specific tools
-EXCLUDE_TOOLS=tool1,tool2  # Blacklist specific tools  
+EXCLUDE_TOOLS=tool1,tool2  # Blacklist specific tools
 MAX_RESULT_LIMIT=1000      # Limit array results
 DISABLE_QUERY_DATASOURCE_FILTER_VALIDATION=true  # Skip filter validation
-FIXED_DATASOURCE_LUID=your-datasource-luid  # For fixed datasource tools like list-fields-fixed
+DISABLE_METADATA_API_REQUESTS=true  # Disable Metadata API enrichment
+FIXED_DATASOURCE_LUID=your-datasource-luid  # For fixed datasource tools
+INCLUDE_PROJECT_IDS=id1,id2  # Limit to specific projects
+INCLUDE_DATASOURCE_IDS=id1,id2  # Limit to specific datasources
+INCLUDE_WORKBOOK_IDS=id1,id2  # Limit to specific workbooks
 ```
 
 For Docker: use `env.list` file with same variables.
