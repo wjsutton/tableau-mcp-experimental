@@ -1,3 +1,6 @@
+import { getSearchContentTool } from './contentExploration/searchContent.js';
+import { getGetDatasourceMetadataTool } from './getDatasourceMetadata/getDatasourceMetadata.js';
+import { getGetDatasourceMetadataFixedTool } from './getDatasourceMetadata/getDatasourceMetadataFixed.js';
 import { getListDatasourcesTool } from './listDatasources/listDatasources.js';
 import { getListFieldsTool } from './listFields.js';
 import { getListFieldsFixedTool } from './listFieldsFixed.js';
@@ -9,17 +12,20 @@ import { getListPulseMetricsFromMetricIdsTool } from './pulse/listMetricsFromMet
 import { getListPulseMetricSubscriptionsTool } from './pulse/listMetricSubscriptions/listPulseMetricSubscriptions.js';
 import { getQueryDatasourceTool } from './queryDatasource/queryDatasource.js';
 import { getQueryDatasourceFixedTool } from './queryDatasource/queryDatasourceFixed.js';
-import { getReadMetadataTool } from './readMetadata.js';
-import { getReadMetadataFixedTool } from './readMetadataFixed.js';
+import { getGetViewDataTool } from './views/getViewData.js';
+import { getGetViewImageTool } from './views/getViewImage.js';
+import { getListViewsTool } from './views/listViews.js';
+import { getGetWorkbookTool } from './workbooks/getWorkbook.js';
+import { getListWorkbooksTool } from './workbooks/listWorkbooks.js';
 
 export const toolFactories = [
+  getGetDatasourceMetadataTool,
+  getGetDatasourceMetadataFixedTool,
   getListDatasourcesTool,
   getListFieldsTool,
   getListFieldsFixedTool,
   getQueryDatasourceTool,
   getQueryDatasourceFixedTool,
-  getReadMetadataTool,
-  getReadMetadataFixedTool,
   getListAllPulseMetricDefinitionsTool,
   getListPulseMetricDefinitionsFromDefinitionIdsTool,
   getListPulseMetricsFromMetricDefinitionIdTool,
