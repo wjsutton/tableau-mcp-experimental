@@ -1,5 +1,5 @@
 .env
-.claude/
+.claude/settings.local.json
 build/
 node_modules/
 junit/

@@ -20,6 +20,10 @@ export class Config {
   excludeTools: Array<ToolName>;
   maxResultLimit: number | null;
   disableQueryDatasourceFilterValidation: boolean;
+  disableMetadataApiRequests: boolean;
+  enableServerLogging: boolean;
+  serverLogDirectory: string;
+  boundedContext: BoundedContext;
   fixedDatasourceLuid: string | null;
 
   constructor() {
@@ -41,6 +45,12 @@ export class Config {
       EXCLUDE_TOOLS: excludeTools,
       MAX_RESULT_LIMIT: maxResultLimit,
       DISABLE_QUERY_DATASOURCE_FILTER_VALIDATION: disableQueryDatasourceFilterValidation,
+      DISABLE_METADATA_API_REQUESTS: disableMetadataApiRequests,
+      ENABLE_SERVER_LOGGING: enableServerLogging,
+      SERVER_LOG_DIRECTORY: serverLogDirectory,
+      INCLUDE_PROJECT_IDS: includeProjectIds,
+      INCLUDE_DATASOURCE_IDS: includeDatasourceIds,
+      INCLUDE_WORKBOOK_IDS: includeWorkbookIds,
       FIXED_DATASOURCE_LUID: fixedDatasourceLuid,
     } = cleansedVars;
 
@@ -66,16 +76,16 @@ export class Config {
 
     this.includeTools = includeTools
       ? includeTools
-          .split(',')
-          .map((s) => s.trim())
-          .filter(isToolName)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(isToolName)
       : [];
 
     this.excludeTools = excludeTools
       ? excludeTools
-          .split(',')
-          .map((s) => s.trim())
-          .filter(isToolName)
+        .split(',')
+        .map((s) => s.trim())
+        .filter(isToolName)
       : [];
 
     if (this.includeTools.length > 0 && this.excludeTools.length > 0) {
@@ -89,13 +99,14 @@ export class Config {
     invariant(patValue, 'The environment variable PAT_VALUE is not set');
 
     this.server = server;
-
-    this.authConfig = {
-      type: 'pat',
-      patName,
-      patValue,
-      siteName,
-    };
+    this.patName = patName ?? '';
+    this.patValue = patValue ?? '';
+    this.jwtSubClaim = jwtSubClaim ?? '';
+    this.connectedAppClientId = clientId ?? '';
+    this.connectedAppSecretId = secretId ?? '';
+    this.connectedAppSecretValue = secretValue ?? '';
+    this.jwtAdditionalPayload = jwtAdditionalPayload || '{}';
+    this.fixedDatasourceLuid = fixedDatasourceLuid?.trim() || null;
   }
 }
 
